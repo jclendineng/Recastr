@@ -35,7 +35,7 @@ defmodule PinchflatWeb.AgreementControllerTest do
     test "tells a first-run user to accept it", %{conn: conn} do
       conn = get(conn, ~p"/agreement")
 
-      assert html_response(conn, 200) =~ "start using Tubeless"
+      assert html_response(conn, 200) =~ "start using Recastr"
     end
 
     test "tells a returning user the agreement has been updated", %{conn: conn} do

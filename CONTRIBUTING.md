@@ -1,4 +1,4 @@
-# Contributing to Tubeless
+# Contributing to Recastr
 
 ## Background
 

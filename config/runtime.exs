@@ -13,7 +13,7 @@ require Logger
 # If you use `mix release`, you need to explicitly enable the server
 # by passing the PHX_SERVER=true when you start it:
 #
-#     PHX_SERVER=true bin/tubeless start
+#     PHX_SERVER=true bin/recastr start
 #
 # Alternatively, you can use `mix phx.gen.release` to generate a `bin/server`
 # script that automatically sets the env var above.
@@ -106,8 +106,8 @@ if config_env() == :prod do
   # For running PF in a subdirectory via a reverse proxy
   base_route_path = System.get_env("BASE_ROUTE_PATH", "/")
 
-  # Comma-separated origins the browser uses to reach Tubeless, eg:
-  # "https://tubeless.example.com,http://192.168.1.10:8945". "//host" matches any scheme
+  # Comma-separated origins the browser uses to reach Recastr, eg:
+  # "https://recastr.example.com,http://192.168.1.10:8945". "//host" matches any scheme
   # and port. Unset, a socket is accepted only from the exact scheme/host/port it arrived
   # on, which a reverse proxy changes, so proxied installs must list their public origin.
   allowed_origins =

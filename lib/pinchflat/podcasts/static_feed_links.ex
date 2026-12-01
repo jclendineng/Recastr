@@ -2,7 +2,7 @@ defmodule Pinchflat.Podcasts.StaticFeedLinks do
   @moduledoc """
   Builds feed URLs for the served-in-place podcast library: plain files under a
   dumb file server (`podcast_url_base` setting), with no reach back into
-  Tubeless.
+  Recastr.
 
   Media and thumbnail URLs are the file's real path relative to the podcast
   library (URL-encoded per segment), because the download already lives there —

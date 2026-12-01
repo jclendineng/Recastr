@@ -42,7 +42,7 @@ db_running_app_pid() {
 
 db_warn_if_app_running() {
   if [ -n "$(db_running_app_pid)" ]; then
-    echo "Warning: Tubeless is currently running against ${DATABASE_PATH}." >&2
+    echo "Warning: Recastr is currently running against ${DATABASE_PATH}." >&2
     echo "         For a clean result, restart the container with MAINTENANCE_MODE=true first." >&2
     echo "" >&2
   fi

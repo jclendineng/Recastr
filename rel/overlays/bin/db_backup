@@ -2,7 +2,7 @@
 # Takes a byte-for-byte backup of the database.
 #
 # Usage: db_backup [--no-compress] [destination]
-#   Default destination: ${CONFIG_PATH}/db/backups/tubeless-<timestamp>.tar.zst
+#   Default destination: ${CONFIG_PATH}/db/backups/recastr-<timestamp>.tar.zst
 
 set -e
 
@@ -55,7 +55,7 @@ fi
 
 if [ -z "${destination}" ]; then
   mkdir -p "${CONFIG_PATH}/db/backups"
-  destination="${CONFIG_PATH}/db/backups/tubeless-$(date -u +%Y%m%d-%H%M%S).${extension}"
+  destination="${CONFIG_PATH}/db/backups/recastr-$(date -u +%Y%m%d-%H%M%S).${extension}"
 fi
 
 [ -e "${destination}" ] && db_die "${destination} already exists — refusing to overwrite it"

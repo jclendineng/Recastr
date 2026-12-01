@@ -1,6 +1,6 @@
 name: Dev Image Cleanup
 
-# Prunes the PR and RC images in the tubeless-dev package, keeping the 3 newest.
+# Prunes the PR and RC images in the recastr-dev package, keeping the 3 newest.
 # The workflow token can delete them because the package is linked to this repo,
 # so no secret is needed. Plain API calls rather than a JavaScript action, so there
 # is no Node runtime to fall out of date.
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 10
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      VERSIONS: /users/${{ github.repository_owner }}/packages/container/tubeless-dev/versions
+      VERSIONS: /users/${{ github.repository_owner }}/packages/container/recastr-dev/versions
       KEEP: 3
     steps:
       - name: Delete all but the newest dev images

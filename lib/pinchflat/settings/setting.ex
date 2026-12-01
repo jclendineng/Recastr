@@ -70,7 +70,7 @@ defmodule Pinchflat.Settings.Setting do
     field :ignore_unavailable_media, :boolean, default: false
     field :database_maintenance_enabled, :boolean, default: false
     # The public origin of the static file server hosting podcast exports
-    # (eg: "http://pods.local"). Tubeless can't know this, so the user sets it
+    # (eg: "http://pods.local"). Recastr can't know this, so the user sets it
     field :podcast_url_base, :string
 
     # Proxy configuration for yt-dlp (and optionally RSS/API) network traffic.

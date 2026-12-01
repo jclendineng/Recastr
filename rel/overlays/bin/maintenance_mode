@@ -19,7 +19,7 @@ fi
 cat <<BANNER
 
   ================================================================
-   Tubeless is in DATABASE MAINTENANCE MODE
+   Recastr is in DATABASE MAINTENANCE MODE
   ================================================================
 
   The application is NOT running. Nothing is downloading, indexing,

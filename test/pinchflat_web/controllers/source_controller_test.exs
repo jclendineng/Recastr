@@ -103,7 +103,7 @@ defmodule PinchflatWeb.SourceControllerTest do
 
       html = conn |> get(~p"/sources/#{source}") |> html_response(200)
 
-      refute html =~ "This source is paused, so Tubeless"
+      refute html =~ "This source is paused, so Recastr"
       refute html =~ "hasn&#39;t been indexed yet"
     end
 
@@ -339,11 +339,11 @@ defmodule PinchflatWeb.SourceControllerTest do
 
       assert html =~ "setTabByName(&#39;podcast&#39;)"
       assert html =~ "Subscribe"
-      assert html =~ "Served by Tubeless"
+      assert html =~ "Served by Recastr"
       assert html =~ "Served by your own web server"
     end
 
-    test "always offers the dynamic feed Tubeless serves itself", %{conn: conn} do
+    test "always offers the dynamic feed Recastr serves itself", %{conn: conn} do
       media_profile = media_profile_fixture(%{podcast_enabled: true})
       source = source_fixture(%{media_profile_id: media_profile.id})
       html = conn |> get(~p"/sources/#{source}") |> html_response(200)

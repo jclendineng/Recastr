@@ -2,7 +2,7 @@
 # build-essential, git, curl, node+yarn, hex, rebar, and the pinned ffmpeg binary.
 # Runner stage stays on debian:trixie-slim to keep the production image small.
 ARG DEBIAN_VERSION=trixie-20260713-slim
-ARG CI_BASE_IMAGE="ghcr.io/jclendineng/tubeless:ci-base"
+ARG CI_BASE_IMAGE="ghcr.io/jclendineng/recastr:ci-base"
 ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}"
 
 FROM ${CI_BASE_IMAGE} AS builder
@@ -134,7 +134,7 @@ ENV UMASK=022
 EXPOSE ${PORT}
 
 # Only copy the final release from the build stage
-COPY --from=builder /app/_build/${MIX_ENV}/rel/tubeless ./
+COPY --from=builder /app/_build/${MIX_ENV}/rel/recastr ./
 
 HEALTHCHECK --interval=30s --start-period=15s \
   CMD curl --fail http://localhost:${PORT}/healthcheck || exit 1

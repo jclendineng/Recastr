@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Tubeless bundles or invokes the following third-party software. Each remains subject to its own license; the AGPL-3.0 applies to Tubeless's own source only.
+Recastr bundles or invokes the following third-party software. Each remains subject to its own license; the AGPL-3.0 applies to Recastr's own source only.
 
 | Component                                                 | License                                                         | Role                                                                              | Source                                  |
 | --------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- |
@@ -15,10 +15,10 @@ Tubeless bundles or invokes the following third-party software. Each remains sub
 
 ## ffmpeg: build configuration and corresponding source
 
-The published images ship a **GPL build** of ffmpeg — it is configured with `--enable-gpl --enable-version3`, so the resulting binaries are covered by **GPL-3.0-or-later**, not LGPL. Distributing the Tubeless container image therefore conveys GPL binaries, and the corresponding source must be made available; it is linked below.
+The published images ship a **GPL build** of ffmpeg — it is configured with `--enable-gpl --enable-version3`, so the resulting binaries are covered by **GPL-3.0-or-later**, not LGPL. Distributing the Recastr container image therefore conveys GPL binaries, and the corresponding source must be made available; it is linked below.
 
 The binary is not built by this project. It is a prebuilt artifact downloaded in `docker/ci-base.Dockerfile` from [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds) and copied into the release image by `docker/selfhosted.Dockerfile`.
 
 ## Trademarks
 
-YouTube and Google are trademarks of Google LLC; Plex is a trademark of Plex, Inc.; Jellyfin and Kodi are trademarks of their respective projects. Tubeless is not affiliated with, endorsed by, or sponsored by any of them, and uses these names only for identification and interoperability.
+YouTube and Google are trademarks of Google LLC; Plex is a trademark of Plex, Inc.; Jellyfin and Kodi are trademarks of their respective projects. Recastr is not affiliated with, endorsed by, or sponsored by any of them, and uses these names only for identification and interoperability.

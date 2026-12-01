@@ -17,7 +17,7 @@ defmodule Pinchflat.Settings.UserAgreementTest do
     end
 
     test "drops the title and version line, which the agreement page renders itself" do
-      refute UserAgreement.markdown() =~ "# Tubeless"
+      refute UserAgreement.markdown() =~ "# Recastr"
       refute UserAgreement.markdown() =~ "effective #{UserAgreement.effective_date()}"
     end
   end

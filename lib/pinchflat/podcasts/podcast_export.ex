@@ -4,7 +4,7 @@ defmodule Pinchflat.Podcasts.PodcastExport do
   sources download straight into `<podcast_directory>/<slug>/`, and this module
   only writes the small generated artifacts alongside the media — `feed.xml`,
   `cover.<ext>`, and a root `opml.xml`. A dumb static file server points at
-  `podcast_directory` and hosts everything with no reach back into Tubeless.
+  `podcast_directory` and hosts everything with no reach back into Recastr.
 
       <podcast_directory>/
         opml.xml                    # all published sources

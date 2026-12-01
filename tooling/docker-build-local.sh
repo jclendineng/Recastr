@@ -10,7 +10,7 @@
 # image you'd otherwise only see after pushing a PR.
 #
 # Usage:
-#   tooling/docker-build-local.sh                # build only, tag tubeless:local
+#   tooling/docker-build-local.sh                # build only, tag recastr:local
 #   tooling/docker-build-local.sh --run           # build, then run it in the foreground
 #   tooling/docker-build-local.sh --shell         # build, run it detached, then attach a shell
 #   tooling/docker-build-local.sh --no-cache      # ignore Docker layer cache
@@ -25,7 +25,7 @@
 # port on localhost.
 #
 # --run and --shell both start the app detached under a fixed container name
-# (tubeless-local): --run then follows its logs (Ctrl-C to exit), --shell waits
+# (recastr-local): --run then follows its logs (Ctrl-C to exit), --shell waits
 # for it to become healthy and `docker exec`s a bash shell into it instead — so
 # you get a live shell alongside the running app. Either way, the container is
 # stopped and removed automatically once you exit.
@@ -45,7 +45,7 @@ if [[ -z "${CI_BASE_IMAGE}" ]]; then
   exit 1
 fi
 
-TAG="tubeless:local"
+TAG="recastr:local"
 NO_CACHE=()
 RUN_AFTER=0
 SHELL_AFTER=0
@@ -89,7 +89,7 @@ STATE_DIR="${REPO_ROOT}/tmp/docker-local"
 mkdir -p "${STATE_DIR}/config" "${STATE_DIR}/downloads" "${STATE_DIR}/podcasts"
 
 PORT="${PORT:-8945}"
-CONTAINER_NAME="tubeless-local"
+CONTAINER_NAME="recastr-local"
 
 DOCKER_RUN_ARGS=(
   -p "${PORT}:${PORT}"

@@ -1,6 +1,6 @@
 defmodule Pinchflat.Settings.UserAgreement do
   @moduledoc """
-  The user agreement that must be accepted before Tubeless' UI can be used.
+  The user agreement that must be accepted before Recastr' UI can be used.
 
   `DISCLAIMER.md` in the project root is the single source of truth: both the
   text shown in the app and the version it's tracked under are read from it at
