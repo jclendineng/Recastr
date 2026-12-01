@@ -1,13 +1,9 @@
-> [!CAUTION]
-> This is a GhostMaintainer's archive of the community-maintained repo Tubeless. The head repo for Tubeless has been pulled for unknown reasons. Unless development comes this way or I find the time to learn and update it, this project will remain stale. Sorry, I am not a dev and am still learning how to code.
+> [!NOTE]
+> This fork of Tubeless is maintained by [jclendineng](https://github.com/jclendineng). It continues from [GhostMaintainers' archive](https://github.com/GhostMaintainers/Tubeless) of the community-maintained Tubeless, whose original repository has been taken down.
 >
-> Only dependency updates and security fixes will be addressed in this fork. I am not interested in touching Tubeless's codebase. For new features, bug fixes, and/or minor issues, please consider switching to [Pinchflat-NGX](https://github.com/TheBadFella/Pinchflat-NGX).
+> Work here focuses on dependency updates, security fixes, and bug fixes, with improvements as time allows. Docker images are published for every commit to `main` as `ghcr.io/jclendineng/tubeless`.
 >
-> I am not responsible for any security vulnerabilities or bugs that may crop up. Images are released for the latest commits.
->
-> The Wiki is down. When the head repo was pulled, the original Wiki and all copies got taken with it. You can refer to [Pinchflat's original Wiki](https://github.com/kieraneglin/pinchflat/wiki) for most of the information. The original links are still in the README if I get around to creating the new Wiki.
->
-> Feel free to fork this project as I want to see this evolve.
+> The Wiki is down: the original was lost along with the head repository. Until a replacement exists, [Pinchflat's original Wiki](https://github.com/kieraneglin/pinchflat/wiki) covers most of the information. The original Wiki links are kept in this README in case it is rebuilt.
 
 <p align="center">
   <img
@@ -107,7 +103,7 @@ Stop the old container, update the image reference, and recreate it. Your `/conf
 
 ## Stability disclaimer
 
-This software is not being actively developed, and anything can break at any time. I make no guarantees about the stability of this software, forward-compatibility of updates, or integrity (both related to and independent of Tubeless).
+This fork is maintained on a best-effort basis, and anything can break at any time. I make no guarantees about the stability of this software, forward-compatibility of updates, or integrity (both related to and independent of Tubeless).
 
 ## Legal Use & Disclaimer
 
