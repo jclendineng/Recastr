@@ -39,14 +39,14 @@ defmodule PinchflatWeb.CustomComponents.TabComponents do
       class="w-full"
     >
       <header class="flex flex-col md:flex-row md:justify-between border-b border-strokedark">
-        <div class="flex flex-wrap gap-5 sm:gap-10">
+        <div class="flex gap-5 overflow-x-auto sm:flex-wrap sm:gap-10">
           <a
             :for={tab <- @tab}
             href="#"
             @click.prevent={"openTab = setTabByName('#{tab.id}')"}
             x-bind:class={"openTab === '#{tab.id}' ? activeClasses : inactiveClasses"}
             class={[
-              "border-b-2 py-4 w-full sm:w-fit text-sm font-medium hover:text-meta-5 md:text-base",
+              "shrink-0 whitespace-nowrap border-b-2 py-4 text-sm font-medium hover:text-meta-5 md:text-base",
               Map.get(tab, :align) == "end" && "sm:ml-auto"
             ]}
           >

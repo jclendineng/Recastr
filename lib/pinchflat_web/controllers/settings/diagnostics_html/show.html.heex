@@ -1,10 +1,10 @@
-<div class="mb-6 flex gap-3 flex-row items-center justify-between">
+<div class="mb-6 flex flex-wrap gap-3 items-center justify-between">
   <div class="flex gap-3 items-center">
     <h2 class="text-title-md2 font-bold text-white ml-4">
       Diagnostics
     </h2>
   </div>
-  <div class="flex gap-4 items-center">
+  <div class="flex flex-wrap gap-4 items-center ml-4 sm:ml-0">
     <.button color="bg-primary" rounding="rounded-lg" x-data="{ copied: false }" x-on:click={~s"
         copyWithCallbacks(
           `#{diagnostic_info_string()}`,
@@ -54,9 +54,9 @@
 <!-- Database -->
 <% db = database_stats() %>
 <div class="rounded-xs border border-stroke bg-white px-5 py-5 shadow-default dark:border-strokedark dark:bg-boxdark sm:px-7.5 mb-6">
-  <div class="flex justify-between items-center mb-4">
+  <div class="flex flex-wrap gap-3 justify-between items-center mb-4">
     <h3 class="text-lg font-semibold text-white">Database</h3>
-    <div class="flex gap-3 items-center">
+    <div class="flex flex-wrap gap-3 items-center">
       {live_render(@conn, Pinchflat.Settings.IntegrityCheckLive, id: "integrity-check-live")}
       <.link
         href={~p"/diagnostics/vacuum_database"}
@@ -200,7 +200,7 @@
 <% orphaned = orphaned_jobs() %>
 <% stalled = stalled_jobs() %>
 <div class="rounded-xs border border-stroke bg-white px-5 py-5 shadow-default dark:border-strokedark dark:bg-boxdark sm:px-7.5">
-  <div class="flex justify-between items-center mb-4">
+  <div class="flex flex-wrap gap-3 justify-between items-center mb-4">
     <h3 class="text-lg font-semibold text-white">Job Health</h3>
     <%= if length(retryable) > 0 do %>
       <.link

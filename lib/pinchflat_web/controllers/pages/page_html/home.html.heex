@@ -8,11 +8,11 @@
     >
       <p class="truncate text-xs font-semibold text-bodydark sm:text-sm">Sources</p>
       <div class="min-w-0">
-        <p class="truncate text-lg font-bold text-white sm:text-xl">
+        <p class="lg:truncate text-lg font-bold text-white sm:text-xl">
           <.localized_number number={@system_status.sources.total} />
           <.pluralize count={@system_status.sources.total} word="source" />
         </p>
-        <p class="truncate text-xs text-bodydark">
+        <p class="lg:truncate text-xs text-bodydark">
           {@system_status.sources.enabled} enabled · <.localized_number number={@system_status.sources.profile_count} />
           <.pluralize count={@system_status.sources.profile_count} word="profile" />
         </p>
@@ -25,7 +25,7 @@
     >
       <p class="truncate text-xs font-semibold text-bodydark sm:text-sm">Library</p>
       <div class="min-w-0">
-        <p class="truncate text-lg font-bold text-white sm:text-xl">
+        <p class="lg:truncate text-lg font-bold text-white sm:text-xl">
           <.localized_number number={@system_status.library.downloaded} />
           <.pluralize count={@system_status.library.downloaded} word="media" suffix="" /> ·
           <.readable_filesize byte_size={@system_status.library.size_bytes} />
@@ -39,7 +39,7 @@
             </div>
           </div>
         <% end %>
-        <p class="mt-1 truncate text-xs text-bodydark">{storage_free_label(storage.media)}</p>
+        <p class="mt-1 lg:truncate text-xs text-bodydark">{storage_free_label(storage.media)}</p>
       </div>
     </.link>
 
@@ -49,8 +49,8 @@
     >
       <p class="truncate text-xs font-semibold text-bodydark sm:text-sm">Activity</p>
       <div class="min-w-0">
-        <p class={"truncate text-lg font-bold sm:text-xl #{activity_class}"}>{activity_label}</p>
-        <p class="truncate text-xs text-bodydark">
+        <p class={"lg:truncate text-lg font-bold sm:text-xl #{activity_class}"}>{activity_label}</p>
+        <p class="lg:truncate text-xs text-bodydark">
           <.localized_number number={@system_status.queues.waiting} /> queued ·
           <span class={if @system_status.failed_recently > 0, do: "text-red-400", else: ""}>
             <.localized_number number={@system_status.failed_recently} />
@@ -66,11 +66,11 @@
     >
       <p class="truncate text-xs font-semibold text-bodydark sm:text-sm">Database</p>
       <div class="min-w-0">
-        <p class="truncate text-lg font-bold text-white sm:text-xl">
+        <p class="lg:truncate text-lg font-bold text-white sm:text-xl">
           <.readable_filesize byte_size={@system_status.database.size_bytes} />
         </p>
         <%= if storage.collocated or not storage_measured?(storage.database) do %>
-          <p class="truncate text-xs text-bodydark">
+          <p class="lg:truncate text-xs text-bodydark">
             {reclaimable_notice(@system_status.database) || wal_notice(@system_status.database) || "on media volume"}
           </p>
         <% else %>
@@ -81,7 +81,7 @@
             >
             </div>
           </div>
-          <p class="mt-1 truncate text-xs text-bodydark">{storage_free_label(storage.database)}</p>
+          <p class="mt-1 lg:truncate text-xs text-bodydark">{storage_free_label(storage.database)}</p>
         <% end %>
       </div>
     </.link>
