@@ -494,7 +494,7 @@ malformed inverted index for FTS5 table main.media_items_search_index
 ### Repairs are manual and deliberate
 
 The check never repairs anything, and there is no repair button. Full procedures live in the
-[Database Repair](https://github.com/CommunityMaintained/tubeless/wiki/Database-Repair) wiki page,
+[Database Repair](https://github.com/jclendineng/Recastr/wiki/Database-Repair) wiki page,
 which the findings panel links to. What to do depends entirely on what's damaged, and the safest
 place to do it is with Recastr stopped:
 

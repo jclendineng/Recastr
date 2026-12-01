@@ -73,7 +73,9 @@ defmodule PinchflatWeb.MediaProfiles.MediaProfileLive.IndexTableLiveTest do
     end
 
     test "shows source, downloaded, and size totals across the profile's sources", %{conn: conn} do
-      media_profile = media_profile_fixture()
+      # media_item_fixture builds extra sources (with randomly named profiles), so
+      # name this one to sort first
+      media_profile = media_profile_fixture(name: "AAA_Totals")
       source = source_fixture(media_profile_id: media_profile.id)
       media_item_fixture(%{source_id: source.id, media_size_bytes: 1_000})
       media_item_fixture(%{source_id: source.id, media_filepath: nil})
