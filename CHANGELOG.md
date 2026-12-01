@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.7](https://github.com/jclendineng/Tubeless/compare/v0.0.6...v0.0.7) (2026-12-01)
+
+
+### Bug Fixes
+
+* keep menus, tabs, and dashboard cards readable on phones ([#31](https://github.com/jclendineng/Tubeless/issues/31)) ([3e8cfb3](https://github.com/jclendineng/Tubeless/commit/3e8cfb3066ad0af6b857708c99989a2a4c37741b))
+
 ## [0.0.6](https://github.com/jclendineng/Tubeless/compare/v0.0.5...v0.0.6) (2026-11-28)
 
 
