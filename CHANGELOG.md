@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0](https://github.com/jclendineng/Recastr/compare/v0.0.8...v0.1.0) (2026-12-01)
+
+
+### Features
+
+* rename the app to Recastr ([#35](https://github.com/jclendineng/Recastr/issues/35)) ([85a7412](https://github.com/jclendineng/Recastr/commit/85a74127ea2aa1f55d5b5d1a191c4ed4c2baccc3))
+
 ## [0.0.8](https://github.com/jclendineng/Tubeless/compare/v0.0.7...v0.0.8) (2026-12-01)
 
 
