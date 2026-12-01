@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/jclendineng/Recastr/compare/v0.1.0...v0.1.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ci:** retry the SQLean download so release images stop failing ([#39](https://github.com/jclendineng/Recastr/issues/39)) ([b588a94](https://github.com/jclendineng/Recastr/commit/b588a946f70729ac77df6165d26fff9ebbd87f76))
+* point help and docs links at the Recastr wiki ([#37](https://github.com/jclendineng/Recastr/issues/37)) ([ac5387f](https://github.com/jclendineng/Recastr/commit/ac5387f024f5d8d9db671a30de735e3c60413731))
+
 ## [0.1.0](https://github.com/jclendineng/Recastr/compare/v0.0.8...v0.1.0) (2026-12-01)
 
 
