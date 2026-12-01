@@ -153,9 +153,9 @@ defmodule PinchflatWeb.CustomComponents.ButtonComponents do
     >
       <CoreComponents.icon name={@icon} class="mt-0.5 h-5 w-5 shrink-0" />
       <span class="flex flex-col">
-        <span class={["font-medium whitespace-nowrap", @variant != "danger" && "text-white"]}>{@title}</span>
+        <span class={["font-medium lg:whitespace-nowrap", @variant != "danger" && "text-white"]}>{@title}</span>
         <span class={[
-          "text-sm whitespace-nowrap",
+          "text-sm lg:whitespace-nowrap",
           if(@variant == "danger", do: "text-danger/70", else: "text-bodydark2")
         ]}>
           {@description}
