@@ -133,7 +133,7 @@ defmodule Pinchflat.Settings.IntegrityCheckLive do
                 Recastr stopped, so they aren't automated here — back up your database file before
                 attempting one. See
                 <.link
-                  href="https://github.com/CommunityMaintained/tubeless/wiki/Database-Repair"
+                  href="https://github.com/jclendineng/Recastr/wiki/Database-Repair"
                   target="_blank"
                   class="text-primary hover:underline"
                 >

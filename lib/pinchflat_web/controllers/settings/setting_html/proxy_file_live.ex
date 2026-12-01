@@ -175,7 +175,7 @@ defmodule Pinchflat.Settings.ProxyFileLive do
   defp error_to_string(_), do: "Invalid file"
 
   defp proxy_help do
-    url = "https://github.com/CommunityMaintained/tubeless/wiki/Proxy"
+    url = "https://github.com/jclendineng/Recastr/wiki/Proxy"
 
     ~s(Upload a <span class="font-mono">proxy.json</span> list of proxies. When Proxy Mode is set to ) <>
       ~s(<span class="font-mono">Proxy list file</span>, one proxy is picked at random for each yt-dlp request. ) <>

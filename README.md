@@ -3,7 +3,7 @@
 >
 > Work here focuses on dependency updates, security fixes, and bug fixes, with improvements as time allows. Docker images are published for every commit to `main` as `ghcr.io/jclendineng/recastr`.
 >
-> The Wiki is down: the original was lost along with the head repository. Until a replacement exists, [Pinchflat's original Wiki](https://github.com/kieraneglin/pinchflat/wiki) covers most of the information. The original Wiki links are kept in this README in case it is rebuilt.
+> Documentation lives in the [Recastr Wiki](https://github.com/jclendineng/Recastr/wiki). The original Tubeless wiki was lost along with its repository, so pages are being rebuilt there; until a page exists, [Pinchflat's original Wiki](https://github.com/kieraneglin/pinchflat/wiki) covers most of the same ground.
 
 <p align="center">
   <img src="priv/static/images/icon-2024-03-20.png" alt="" width="96" />
@@ -45,13 +45,13 @@
 > [!IMPORTANT]
 > Recastr is a rebranded successor to [Pinchflat](https://github.com/kieraneglin/pinchflat), by way of Tubeless. It supports drop-in migration from Pinchflat — both the original `kieraneglin/pinchflat` and the `ghostmaintainers/pinchflat` fork — and from here focuses on shipping new features and usability improvements rather than tracking upstream.
 >
-> Migration is one-way: there is no supported path back to Pinchflat. See [Migrating from Pinchflat](https://github.com/GhostMaintainers/Tubeless/wiki/Migrating-from-Pinchflat). PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+> Migration is one-way: there is no supported path back to Pinchflat. See [Migrating from Pinchflat](https://github.com/jclendineng/Recastr/wiki/Migrating-from-Pinchflat). PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What it does
 
 Recastr is a self-hosted app for downloading YouTube content built using [yt-dlp](https://github.com/yt-dlp/yt-dlp). It's designed to be lightweight, self-contained, and easy to use. You set up rules for how to download content from YouTube channels or playlists, and it'll do the rest, periodically checking for new content. It's perfect for people who want to download content for use with a media center app (Plex, Jellyfin, Kodi) or for those who want to archive media!
 
-While you can [download individual videos](https://github.com/GhostMaintainers/Tubeless/wiki/Frequently-Asked-Questions#how-do-i-download-one-off-videos), Recastr is best suited for downloading content from channels or playlists. It's also not meant for consuming content in-app - Recastr downloads content to disk, where you can then watch it with a media center app or VLC.
+While you can [download individual videos](https://github.com/jclendineng/Recastr/wiki/Frequently-Asked-Questions#how-do-i-download-one-off-videos), Recastr is best suited for downloading content from channels or playlists. It's also not meant for consuming content in-app - Recastr downloads content to disk, where you can then watch it with a media center app or VLC.
 
 If it doesn't work for your use case, please make a feature request! You can also check out these great alternatives: [Youtarr](https://github.com/DialmasterOrg/Youtarr), [Tube Archivist](https://github.com/tubearchivist/tubearchivist), [ytdl-sub](https://github.com/jmbannon/ytdl-sub), and [TubeSync](https://github.com/meeb/tubesync)
 
@@ -59,7 +59,7 @@ If it doesn't work for your use case, please make a feature request! You can als
 
 ## Features
 
-[See the wiki for the full list of features](https://github.com/GhostMaintainers/Tubeless/wiki#features)
+[See the wiki for the full list of features](https://github.com/jclendineng/Recastr/wiki#features)
 
 ## Installation and configuration
 
@@ -81,7 +81,7 @@ services:
       - /host/path/to/downloads:/downloads
 ```
 
-[See the wiki for other install methods, full instructions, & advanced installation](https://github.com/GhostMaintainers/Tubeless/wiki/Installation)
+[See the wiki for other install methods, full instructions, & advanced installation](https://github.com/jclendineng/Recastr/wiki/Installation)
 
 ## Migrating from Pinchflat or Tubeless
 

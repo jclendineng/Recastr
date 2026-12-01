@@ -10,7 +10,7 @@ defmodule PinchflatWeb.Settings.SettingHTML do
   end
 
   def youtube_api_help do
-    url = "https://github.com/CommunityMaintained/tubeless/wiki/Generating-a-YouTube-API-key"
+    url = "https://github.com/jclendineng/Recastr/wiki/Generating-a-YouTube-API-key"
 
     ~s(API key for YouTube Data API v3. Greatly improves the accuracy of Fast Indexing. You can add multiple keys separated by commas &mdash; they'll be used in round-robin fashion to spread quota usage. See <a href="#{url}" class="#{help_link_classes()}" target="_blank">here</a> for details on generating an API key)
   end
@@ -26,7 +26,7 @@ defmodule PinchflatWeb.Settings.SettingHTML do
   end
 
   def proxy_mode_help do
-    url = "https://github.com/CommunityMaintained/tubeless/wiki/Proxy"
+    url = "https://github.com/jclendineng/Recastr/wiki/Proxy"
 
     ~s(Route <strong>yt-dlp</strong> network traffic through a proxy. <span class="font-mono">Manual proxy URL</span> uses ) <>
       ~s(one fixed proxy; <span class="font-mono">Proxy list file</span> picks a random proxy from ) <>
