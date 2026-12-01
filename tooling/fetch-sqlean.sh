@@ -48,7 +48,9 @@ for entry in ${ARCHES}; do
   trap 'rm -rf "${tmp}"' EXIT
 
   echo "Fetching sqlean ${SQLEAN_VERSION} (${asset}) -> ${dir}"
-  curl -fsSL "${BASE_URL}/${asset}" -o "${tmp}/sqlean.zip"
+  # GitHub's release CDN intermittently answers with an HTTP error (even an odd
+  # 618), which failed CI and release image builds outright, so retry on any error.
+  curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors "${BASE_URL}/${asset}" -o "${tmp}/sqlean.zip"
 
   rm -rf "${target}"
   mkdir -p "${target}"
