@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.8](https://github.com/jclendineng/Tubeless/compare/v0.0.7...v0.0.8) (2026-12-01)
+
+
+### Bug Fixes
+
+* point the sidebar's Github and release notes links at this fork ([#33](https://github.com/jclendineng/Tubeless/issues/33)) ([43c7960](https://github.com/jclendineng/Tubeless/commit/43c796071e16e57dc9c1bcd33e9790695ab9618b))
+
 ## [0.0.7](https://github.com/jclendineng/Tubeless/compare/v0.0.6...v0.0.7) (2026-12-01)
 
 
