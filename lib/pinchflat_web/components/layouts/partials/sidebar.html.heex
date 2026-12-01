@@ -9,7 +9,8 @@
   <section>
     <div class="flex items-center justify-between gap-2 px-6 py-4">
       <a href={~p"/"} class="flex items-center">
-        <img src={~p"/images/logo-2024-03-20.png"} alt="Tubeless" class="w-auto" />
+        <img src={~p"/images/icon-2024-03-20.png"} alt="" class="h-10 w-10" />
+        <span class="ml-2.5 text-3xl font-bold text-white">Recastr</span>
       </a>
 
       <button class="block mt-3 lg:hidden" @click.stop="sidebarVisible = !sidebarVisible">
@@ -54,16 +55,16 @@
           icon="si-github"
           text="Github"
           target="_blank"
-          href="https://github.com/jclendineng/Tubeless"
+          href="https://github.com/jclendineng/Recastr"
         />
         <li>
           <span
             class="group relative flex items-center gap-2.5 px-4 pt-2 text-sm"
             x-on:click={"markVersionAsSeen('#{Application.spec(:pinchflat)[:vsn]}')"}
           >
-            <span>Tubeless {Application.spec(:pinchflat)[:vsn]}</span>
+            <span>Recastr {Application.spec(:pinchflat)[:vsn]}</span>
             <a
-              href="https://github.com/jclendineng/Tubeless/releases"
+              href="https://github.com/jclendineng/Recastr/releases"
               target="_blank"
               class="bg-meta-2 text-boxdark px-1.5 rounded-full text-xs"
               x-cloak

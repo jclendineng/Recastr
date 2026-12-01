@@ -38,7 +38,7 @@ defmodule Pinchflat.Settings.Proxy do
   end
 
   @doc """
-  Whether Tubeless's own RSS/YouTube-API HTTP calls should be routed through the
+  Whether Recastr's own RSS/YouTube-API HTTP calls should be routed through the
   proxy. True only when the user opted in AND a proxy is actually resolvable.
   """
   def http_enabled? do

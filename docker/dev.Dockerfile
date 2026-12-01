@@ -1,4 +1,4 @@
-ARG BASE_IMAGE="ghcr.io/jclendineng/tubeless:ci-base"
+ARG BASE_IMAGE="ghcr.io/jclendineng/recastr:ci-base"
 
 FROM ${BASE_IMAGE}
 

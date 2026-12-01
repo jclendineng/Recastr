@@ -130,7 +130,7 @@ defmodule Pinchflat.Settings.IntegrityCheckLive do
               </ul>
               <p class="text-xs text-bodydark mt-3">
                 Nothing has been changed. Repairs depend on what's damaged and are safest done with
-                Tubeless stopped, so they aren't automated here — back up your database file before
+                Recastr stopped, so they aren't automated here — back up your database file before
                 attempting one. See
                 <.link
                   href="https://github.com/CommunityMaintained/tubeless/wiki/Database-Repair"

@@ -26,4 +26,4 @@ if [ $? -ne 0 ]; then
 fi
 
 cd -P -- "$(dirname -- "$0")"
-PHX_SERVER=true exec ./tubeless start
+PHX_SERVER=true exec ./recastr start

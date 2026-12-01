@@ -36,7 +36,7 @@ defmodule PinchflatWeb.Settings.SettingHTML do
   end
 
   def proxy_covers_http_help do
-    ~s(By default only <strong>yt-dlp</strong> traffic is proxied. Enable this to also route Tubeless's own RSS feed and ) <>
+    ~s(By default only <strong>yt-dlp</strong> traffic is proxied. Enable this to also route Recastr's own RSS feed and ) <>
       ~s(YouTube Data API requests through the proxy. Note: only <strong>http proxies</strong> can cover these requests; ) <>
       ~s(<strong>https and SOCKS proxies</strong> fall back to a direct connection here &mdash; yt-dlp still uses them)
   end

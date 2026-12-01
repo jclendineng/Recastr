@@ -1,6 +1,6 @@
 defmodule Pinchflat.Podcasts.DynamicFeedLinks do
   @moduledoc """
-  Builds feed URLs that point at Tubeless' own dynamic podcast endpoints
+  Builds feed URLs that point at Recastr' own dynamic podcast endpoints
   (`/sources/:uuid/feed` and friends). This is the original behaviour and is
   used by the feed endpoints served directly by the app.
 

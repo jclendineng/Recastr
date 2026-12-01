@@ -26,7 +26,7 @@ PAGE = b"""<!doctype html>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tubeless - Database Maintenance</title>
+    <title>Recastr - Database Maintenance</title>
     <style>
       :root { color-scheme: light dark; }
       body {
@@ -53,7 +53,7 @@ PAGE = b"""<!doctype html>
     <main>
       <h1>Database maintenance in progress</h1>
       <p>
-        Tubeless is stopped so its database can be backed up or repaired
+        Recastr is stopped so its database can be backed up or repaired
         safely. No downloads, indexing, or feeds are running.
       </p>
       <p>
@@ -70,7 +70,7 @@ HEALTH_BODY = json.dumps({"status": "ok", "mode": "maintenance"}).encode("utf-8"
 
 class MaintenanceHandler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    server_version = "TubelessMaintenance"
+    server_version = "RecastrMaintenance"
     sys_version = ""
 
     def do_GET(self):

@@ -453,7 +453,7 @@ defmodule PinchflatWeb.Sources.SourceHTML do
 
   defp identity_fields(source) do
     [
-      field("Name", source.custom_name, "What this source is called throughout Tubeless"),
+      field("Name", source.custom_name, "What this source is called throughout Recastr"),
       field("Collection name", source.collection_name, "The name reported by the channel or playlist itself"),
       field(
         "Type",
@@ -463,7 +463,7 @@ defmodule PinchflatWeb.Sources.SourceHTML do
       field(
         "Source URL",
         source_url_label(source.original_url),
-        "The channel or playlist page Tubeless indexes",
+        "The channel or playlist page Recastr indexes",
         type: :url,
         href: source.original_url
       ),

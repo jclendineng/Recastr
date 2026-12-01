@@ -7,7 +7,7 @@
 
   <%!--
     The two delivery modes, most-available first: the dynamic feed always works
-    (Tubeless serves it itself, auth-bypassed for podcast apps), while the static
+    (Recastr serves it itself, auth-bypassed for podcast apps), while the static
     one depends on the user having stood up their own web server.
   --%>
   <section class="rounded-xs border border-stroke dark:border-strokedark">
@@ -15,11 +15,11 @@
       Subscribe
     </h3>
     <div class="divide-y divide-stroke dark:divide-strokedark">
-      <.feed_option icon="hero-signal" title="Served by Tubeless" badge="Ready" url={rss_feed_url(@conn, @source)}>
+      <.feed_option icon="hero-signal" title="Served by Recastr" badge="Ready" url={rss_feed_url(@conn, @source)}>
         <:description>
-          Tubeless generates and serves this feed itself, so it works with no extra setup — as long
+          Recastr generates and serves this feed itself, so it works with no extra setup — as long
           as your podcast app can reach this system. The URL bypasses the app's login on purpose so
-          podcast apps can read it. This option is suitable for LAN only. DO NOT expose Tubeless to the internet.
+          podcast apps can read it. This option is suitable for LAN only. DO NOT expose Recastr to the internet.
         </:description>
       </.feed_option>
 
@@ -30,10 +30,10 @@
         url={static.url}
       >
         <:description>
-          Tubeless writes a static <code class="font-mono text-xs">feed.xml</code>
+          Recastr writes a static <code class="font-mono text-xs">feed.xml</code>
           next to the downloaded episodes. A separate
           static web server (nginx, Caddy, …) is required to serve your library files.
-          This solution decouples Tubeless from your web server to provide higher security.
+          This solution decouples Recastr from your web server to provide higher security.
         </:description>
         <:unavailable :if={!static.publishing}>
           This source isn't published as a static podcast, so no files are written for a web server
@@ -45,7 +45,7 @@
         <:unavailable :if={static.missing_url_base}>
           The feed URL cannot be built until the
           <.subtle_link href={~p"/settings"}>Podcast URL Base setting</.subtle_link>
-          is set — Tubeless doesn't know the address your web server address.
+          is set — Recastr doesn't know the address your web server address.
         </:unavailable>
         <:unavailable :if={static.pending}>
           The feed is still being generated in the background. Its URL appears here once
@@ -60,7 +60,7 @@
   <section :if={static.url || static.pending}>
     <h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-bodydark">Files on disk</h3>
     <p class="mb-2 max-w-prose text-sm text-bodydark">
-      Tubeless writes this source's feed, cover art, and episodes here. This is the directory your
+      Recastr writes this source's feed, cover art, and episodes here. This is the directory your
       static web server should be serving.
     </p>
     <code class="break-all font-mono text-sm">{static.local_path}</code>

@@ -32,7 +32,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
-          images: ghcr.io/${{ github.repository_owner }}/tubeless
+          images: ghcr.io/${{ github.repository_owner }}/recastr
           # latest is set by hand below, a version tag alone must not move it off main
           flavor: latest=false
           tags: |
@@ -42,8 +42,8 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=sha
           labels: |
-            org.opencontainers.image.title=Tubeless
-            org.opencontainers.image.description=Tubeless (fork)
+            org.opencontainers.image.title=Recastr
+            org.opencontainers.image.description=Recastr — YouTube channels as podcast feeds
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
@@ -64,6 +64,6 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: CI_BASE_IMAGE=ghcr.io/${{ github.repository_owner }}/tubeless:ci-base
+          build-args: CI_BASE_IMAGE=ghcr.io/${{ github.repository_owner }}/recastr:ci-base
           cache-from: type=gha,scope=fork-image
           cache-to: type=gha,scope=fork-image,mode=max

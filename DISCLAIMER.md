@@ -1,8 +1,8 @@
-# Tubeless — Terms of Use and Disclaimer
+# Recastr — Terms of Use and Disclaimer
 
 **Version 1.0 — effective 2026-08-05**
 
-You are being shown this because you are setting up an instance of Tubeless (the "Software"), distributed by the CommunityMaintained project (the "Maintainers"). Please read it. You will only be asked once, unless these terms materially change.
+You are being shown this because you are setting up an instance of Recastr (the "Software"), distributed by the CommunityMaintained project (the "Maintainers"). Please read it. You will only be asked once, unless these terms materially change.
 
 ---
 

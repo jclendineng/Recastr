@@ -59,17 +59,17 @@ yarn run lint:fix      # Prettier auto-fix
 
 ```bash
 # Standard (depends on CI base image)
-docker build -f docker/selfhosted.Dockerfile -t tubeless:local .
+docker build -f docker/selfhosted.Dockerfile -t recastr:local .
 
 # Self-contained (no external base image dependency)
-docker build -f selfhosted.og.Dockerfile -t tubeless:local .
+docker build -f selfhosted.og.Dockerfile -t recastr:local .
 ```
 
 `tooling/docker-build-local.sh` wraps the standard build and adds a run/shell
 loop on top, for smoke-testing the actual release image without pushing a PR:
 
 ```bash
-tooling/docker-build-local.sh                # build only, tag tubeless:local
+tooling/docker-build-local.sh                # build only, tag recastr:local
 tooling/docker-build-local.sh --run           # build, then follow its logs (Ctrl-C tears it down)
 tooling/docker-build-local.sh --shell         # build, run detached, then attach a shell
 tooling/docker-build-local.sh --no-cache      # ignore Docker layer cache
@@ -99,7 +99,7 @@ exercises.
 
 For the times you need to work on the SQLite file itself — take a backup, copy it
 somewhere, check it for corruption, hand-edit a row, or swap in a restored copy —
-Tubeless can boot into a mode where **the application never starts at all**.
+Recastr can boot into a mode where **the application never starts at all**.
 
 Set `MAINTENANCE_MODE` on the container and restart it:
 
@@ -124,11 +124,11 @@ Run them via `docker exec -it <container> <cmd>` or `kubectl exec -it <pod> -- <
 All of them resolve the database path exactly the way `config/runtime.exs` does
 (`DATABASE_PATH`, else `${CONFIG_PATH}/db/pinchflat.db`).
 
-| Command                                     | What it does                                                                                                                                                                              |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/app/bin/db_backup [--no-compress] [dest]` | Raw binary backup of the database file + `-wal` sidecar, zstd-compressed. Defaults to `${CONFIG_PATH}/db/backups/tubeless-<UTC timestamp>.tar.zst`. Refuses to overwrite an existing file |
-| `/app/bin/db_check [file]`                  | `PRAGMA integrity_check` + `PRAGMA foreign_key_check`. Defaults to the live database; pass a path to verify a backup. Exits non-zero on any problem                                       |
-| `/app/bin/db_shell [sql]`                   | Raw `sqlite3` REPL against the live database, or a one-shot query if you pass SQL. **This can write** — nothing validates what you run                                                    |
+| Command                                     | What it does                                                                                                                                                                             |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/app/bin/db_backup [--no-compress] [dest]` | Raw binary backup of the database file + `-wal` sidecar, zstd-compressed. Defaults to `${CONFIG_PATH}/db/backups/recastr-<UTC timestamp>.tar.zst`. Refuses to overwrite an existing file |
+| `/app/bin/db_check [file]`                  | `PRAGMA integrity_check` + `PRAGMA foreign_key_check`. Defaults to the live database; pass a path to verify a backup. Exits non-zero on any problem                                      |
+| `/app/bin/db_shell [sql]`                   | Raw `sqlite3` REPL against the live database, or a one-shot query if you pass SQL. **This can write** — nothing validates what you run                                                   |
 
 A backup is a single file: `VACUUM INTO` is used rather than `cp` so there are no
 `-wal`/`-shm` sidecars to keep alongside it, it arrives already defragmented, and
@@ -142,7 +142,7 @@ To restore, replace the database file while in maintenance mode and delete any
 stale `-wal`/`-shm` sidecars next to it:
 
 ```bash
-docker exec -it <container> sh -c 'cp /config/db/backups/tubeless-20260726-090000.db /config/db/pinchflat.db && rm -f /config/db/pinchflat.db-wal /config/db/pinchflat.db-shm'
+docker exec -it <container> sh -c 'cp /config/db/backups/recastr-20260726-090000.db /config/db/pinchflat.db && rm -f /config/db/pinchflat.db-wal /config/db/pinchflat.db-shm'
 ```
 
 Then run `/app/bin/db_check` to confirm it, remove `MAINTENANCE_MODE`, and restart.
@@ -166,7 +166,7 @@ bash tooling/list-images.sh MyOrg my-image-name    # custom org/image
 
 ## Indexing System
 
-Tubeless uses two complementary indexing strategies to detect new media. Together they balance detection latency against API/bandwidth cost.
+Recastr uses two complementary indexing strategies to detect new media. Together they balance detection latency against API/bandwidth cost.
 
 ### Fast Indexing
 
@@ -285,16 +285,16 @@ reusing the same indexing output template. There's no file follower here — it'
 
 ## LiveView Origin Check
 
-Live pages (anything that updates without a reload) run over a websocket, and Tubeless only
+Live pages (anything that updates without a reload) run over a websocket, and Recastr only
 accepts that socket from its own pages. By default the browser's origin must match the
-scheme, host and port the request arrived on, which holds when you open Tubeless directly
+scheme, host and port the request arrived on, which holds when you open Recastr directly
 (eg: `http://192.168.1.10:8945`).
 
-A reverse proxy changes those (an `https://tubeless.example.com` origin reaching the app as
+A reverse proxy changes those (an `https://recastr.example.com` origin reaching the app as
 plain HTTP on port 8945), so behind one, set `ALLOWED_ORIGINS` to the address(es) you browse to:
 
 ```bash
-ALLOWED_ORIGINS=https://tubeless.example.com,http://192.168.1.10:8945
+ALLOWED_ORIGINS=https://recastr.example.com,http://192.168.1.10:8945
 ```
 
 `//host` matches any scheme and port. When the origin isn't allowed, pages still load but stop
@@ -302,7 +302,7 @@ updating live, and the server log shows `Could not check origin for Phoenix.Sock
 
 ## Proxy Support
 
-Tubeless can route yt-dlp network traffic through a proxy. Configured under
+Recastr can route yt-dlp network traffic through a proxy. Configured under
 **Settings → Proxy** with three modes:
 
 - **No proxy** — direct connections (default).
@@ -337,7 +337,7 @@ the rest is informational). An entry needs at least a host and port:
 - **Always (when a proxy is set):** every yt-dlp call — source discovery, metadata,
   slow/fast indexing, availability checks, thumbnails, downloads — plus the yt-dlp
   **self-update** (it reaches GitHub). The local `yt-dlp --version` check stays direct.
-- **Opt-in (`Also use proxy for RSS & YouTube API requests` toggle):** Tubeless's own RSS-feed and
+- **Opt-in (`Also use proxy for RSS & YouTube API requests` toggle):** Recastr's own RSS-feed and
   YouTube Data API HTTP calls. These use Erlang `:httpc`, which **can only reach a proxy over
   plain TCP** — so only plain `http` proxies can cover them. An `https` (TLS-to-proxy) or SOCKS
   proxy falls back to a direct connection for these requests (yt-dlp still honours it, and the
@@ -358,7 +358,7 @@ There is no health-checking or automatic rotation-on-failure.
 
 Two delivery modes, sharing the same feed builders (`lib/pinchflat/podcasts/`):
 
-### Dynamic feeds (served by Tubeless)
+### Dynamic feeds (served by Recastr)
 
 The original mode. `GET /sources/opml` (all sources, `route_token`-protected), `GET /sources/:uuid/feed`
 (per-source RSS), and image/`/media/:uuid/stream` endpoints render everything per-request. These routes
@@ -367,7 +367,7 @@ to the internet.
 
 ### Static podcasts (serve-in-place)
 
-For setups where Tubeless is never reachable by the podcast client. Podcast sources download
+For setups where Recastr is never reachable by the podcast client. Podcast sources download
 **straight into** the servable podcast library — nothing is copied — and any static web server
 (nginx etc.) hosts it independently:
 
@@ -496,7 +496,7 @@ malformed inverted index for FTS5 table main.media_items_search_index
 The check never repairs anything, and there is no repair button. Full procedures live in the
 [Database Repair](https://github.com/CommunityMaintained/tubeless/wiki/Database-Repair) wiki page,
 which the findings panel links to. What to do depends entirely on what's damaged, and the safest
-place to do it is with Tubeless stopped:
+place to do it is with Recastr stopped:
 
 - **Search index only** (findings naming `media_items_search_index`) — the index is derived
   entirely from `media_items`, so rebuilding it is lossless:
@@ -511,7 +511,7 @@ place to do it is with Tubeless stopped:
 
 Back up the database file before attempting any repair.
 
-**Restart Tubeless after any repair.** Repairing from a second connection while the app is
+**Restart Recastr after any repair.** Repairing from a second connection while the app is
 running does not clear the finding for the app itself — its existing pool connections keep
 reporting the old corruption (SQLite caches FTS5 index state per connection). Verified locally:
 after an out-of-band `rebuild`, a fresh `sqlite3` connection reported `ok` while the running app

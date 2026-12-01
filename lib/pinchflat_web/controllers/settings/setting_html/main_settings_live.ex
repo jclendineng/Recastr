@@ -231,7 +231,7 @@ defmodule Pinchflat.Settings.MainSettingsLive do
 
       <p class="text-sm mt-6 max-w-prose">
         Sources with podcast export enabled are written as plain files (feeds + media) to the podcast
-        export directory so a separate static web server can host them without exposing Tubeless
+        export directory so a separate static web server can host them without exposing Recastr
       </p>
 
       <.input
@@ -405,8 +405,8 @@ defmodule Pinchflat.Settings.MainSettingsLive do
       {:noreply, socket}
     else
       apprise_runner().run([assigns.apprise_server],
-        title: "Tubeless Test",
-        body: "This is a test message from Tubeless"
+        title: "Recastr Test",
+        body: "This is a test message from Recastr"
       )
 
       Process.send_after(self(), :reset_apprise_icon, 4_000)

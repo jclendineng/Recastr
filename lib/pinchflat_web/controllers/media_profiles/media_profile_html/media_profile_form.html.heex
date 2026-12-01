@@ -358,7 +358,7 @@
         field={f[:podcast_enabled]}
         type="toggle"
         label="Publish as Podcast"
-        help="Sources using this profile are served directly from the podcast library as a static feed — RSS/OPML files are generated alongside the media files, so the entire directory can be served as-is by any web server (Nginx, Caddy, etc.) with no need to expose Tubeless itself. Podcast sources ignore the output path template: episodes are saved into the podcast library under the source's slug rather than following the regular naming pattern. Audio vs. video is controlled by the 'Podcast Format' setting above (the 'Preferred Resolution' dropdown) — selecting 'Audio Only' produces an audio podcast"
+        help="Sources using this profile are served directly from the podcast library as a static feed — RSS/OPML files are generated alongside the media files, so the entire directory can be served as-is by any web server (Nginx, Caddy, etc.) with no need to expose Recastr itself. Podcast sources ignore the output path template: episodes are saved into the podcast library under the source's slug rather than following the regular naming pattern. Audio vs. video is controlled by the 'Podcast Format' setting above (the 'Preferred Resolution' dropdown) — selecting 'Audio Only' produces an audio podcast"
         x-init="$watch('selectedPreset', p => p && (enabled = presets[p]))"
       />
       <ul

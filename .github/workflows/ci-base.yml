@@ -26,8 +26,8 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE_REPO: ghcr.io/jclendineng/tubeless
-      CI_BASE_IMAGE: ghcr.io/jclendineng/tubeless:ci-base
+      IMAGE_REPO: ghcr.io/jclendineng/recastr
+      CI_BASE_IMAGE: ghcr.io/jclendineng/recastr:ci-base
 
     steps:
       - name: Checkout
@@ -82,13 +82,13 @@ jobs:
           file: ./docker/ci-base.Dockerfile
           platforms: linux/amd64
           load: true
-          tags: tubeless-ci-base:smoke
+          tags: recastr-ci-base:smoke
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Smoke test toolchain
         run: |
-          docker run --rm tubeless-ci-base:smoke sh -c '
+          docker run --rm recastr-ci-base:smoke sh -c '
             set -eux
             mix --version
             node --version

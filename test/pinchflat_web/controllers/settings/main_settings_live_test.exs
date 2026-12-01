@@ -168,7 +168,7 @@ defmodule PinchflatWeb.Settings.MainSettingsLiveTest do
 
       expect(AppriseRunnerMock, :run, fn servers, args ->
         assert servers == ["test://server"]
-        assert args == [title: "Tubeless Test", body: "This is a test message from Tubeless"]
+        assert args == [title: "Recastr Test", body: "This is a test message from Recastr"]
 
         {:ok, ""}
       end)

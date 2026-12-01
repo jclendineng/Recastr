@@ -12,7 +12,7 @@ defmodule Pinchflat.Podcasts.OpmlFeedBuilder do
 
   ## Options:
     - `:link_module` - The module that builds each feed's URL. Defaults to
-      `DynamicFeedLinks` (URLs served by Tubeless itself); the static podcast
+      `DynamicFeedLinks` (URLs served by Recastr itself); the static podcast
       export passes `StaticFeedLinks` instead.
 
   Returns an XML document as a string.

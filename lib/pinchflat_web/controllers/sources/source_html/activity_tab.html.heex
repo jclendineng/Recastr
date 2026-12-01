@@ -19,7 +19,7 @@
       <p class="mt-0.5 text-sm text-bodydark">
         <.relative_datetime :if={entry.occurred_at} datetime={entry.occurred_at} />
         <span :if={entry.attempts}>· {entry.attempts}</span>
-        <span :if={entry.status.label == "Retrying"}>· Tubeless will try again automatically</span>
+        <span :if={entry.status.label == "Retrying"}>· Recastr will try again automatically</span>
       </p>
       <.activity_error error={entry.error} id={"pinned-error-#{entry.id}"} />
       <p class="mt-3 text-sm text-bodydark">

@@ -14,9 +14,9 @@ defmodule Pinchflat.MixProject do
       aliases: aliases(),
       deps: deps(),
       # The OTP application stays `:pinchflat` (internal), but the release — and
-      # therefore the `bin/` launcher the overlay scripts exec — is named `tubeless`.
+      # therefore the `bin/` launcher the overlay scripts exec — is named `recastr`.
       releases: [
-        tubeless: [
+        recastr: [
           applications: [pinchflat: :permanent]
         ]
       ],

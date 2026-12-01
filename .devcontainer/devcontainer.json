@@ -1,5 +1,5 @@
 {
-  "name": "Tubeless Dev",
+  "name": "Recastr Dev",
   "dockerComposeFile": "../docker-compose.yml",
   "service": "phx",
   "workspaceFolder": "/app",
