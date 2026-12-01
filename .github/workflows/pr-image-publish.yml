@@ -53,9 +53,18 @@ jobs:
       - name: Read metadata
         if: steps.check.outputs.exists == 'true'
         id: meta
+        # meta/ comes from the PR's own build, so treat it as untrusted: accept only a
+        # PR number and a short hex SHA, and pass them to later steps through env vars
+        # rather than interpolating them into scripts.
         run: |
-          echo "pr=$(cat meta/pr)" >> "$GITHUB_OUTPUT"
-          echo "sha=$(cat meta/sha)" >> "$GITHUB_OUTPUT"
+          pr=$(cat meta/pr)
+          sha=$(cat meta/sha)
+          if ! [[ "$pr" =~ ^[0-9]+$ && "$sha" =~ ^[0-9a-f]{7}$ ]]; then
+            echo "::error::Unexpected PR image metadata"
+            exit 1
+          fi
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "repo=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
 
       - name: Login to GitHub Container Registry
@@ -68,10 +77,14 @@ jobs:
 
       - name: Load and push image
         if: steps.check.outputs.exists == 'true'
+        env:
+          PR: ${{ steps.meta.outputs.pr }}
+          SHA: ${{ steps.meta.outputs.sha }}
+          REPO: ${{ steps.meta.outputs.repo }}
         run: |
           docker load -i image.tar
-          tag="ghcr.io/${{ steps.meta.outputs.repo }}-dev:pr-${{ steps.meta.outputs.pr }}-${{ steps.meta.outputs.sha }}"
-          docker tag "recastr-pr:${{ steps.meta.outputs.pr }}" "$tag"
+          tag="ghcr.io/${REPO}-dev:pr-${PR}-${SHA}"
+          docker tag "recastr-pr:${PR}" "$tag"
           docker push "$tag"
           echo "Pushed $tag"
 
@@ -83,7 +96,9 @@ jobs:
         if: steps.check.outputs.exists == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ steps.meta.outputs.pr }}
+          SHA: ${{ steps.meta.outputs.sha }}
           TAG: ghcr.io/${{ steps.meta.outputs.repo }}-dev:pr-${{ steps.meta.outputs.pr }}-${{ steps.meta.outputs.sha }}
         run: |
-          gh api "repos/${{ github.repository }}/issues/${{ steps.meta.outputs.pr }}/comments" \
-            -f body="🐳 Image for commit ${{ steps.meta.outputs.sha }} published: \`${TAG}\`"
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" \
+            -f body="🐳 Image for commit ${SHA} published: \`${TAG}\`"
