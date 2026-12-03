@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/jclendineng/Recastr/compare/v0.1.1...v0.1.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* stop m4a podcast episodes stuttering when streamed instead of downloaded ([#40](https://github.com/jclendineng/Recastr/issues/40)) ([f2c616a](https://github.com/jclendineng/Recastr/commit/f2c616ae0e31d4049c7a4ff7e13de3c8635f38c3))
+
 ## [0.1.1](https://github.com/jclendineng/Recastr/compare/v0.1.0...v0.1.1) (2026-12-01)
 
 
