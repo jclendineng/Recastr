@@ -86,7 +86,7 @@ defmodule PinchflatWeb.MediaItems.MediaItemController do
           length = end_pos - start_pos + 1
 
           conn
-          |> put_resp_content_type(mime_type)
+          |> put_resp_content_type(mime_type, nil)
           |> put_resp_header("accept-ranges", "bytes")
           |> put_resp_header("content-range", "bytes #{start_pos}-#{end_pos}/#{file_size}")
           |> put_resp_header("content-length", to_string(length))
@@ -97,7 +97,7 @@ defmodule PinchflatWeb.MediaItems.MediaItemController do
           Logger.debug("Invalid range request for media item: #{media_item.uuid} - serving full file")
 
           conn
-          |> put_resp_content_type(mime_type)
+          |> put_resp_content_type(mime_type, nil)
           |> put_resp_header("accept-ranges", "bytes")
           |> put_resp_header("content-range", "bytes 0-#{file_size - 1}/#{file_size}")
           |> put_resp_header("content-length", to_string(file_size))

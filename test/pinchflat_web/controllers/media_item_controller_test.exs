@@ -162,7 +162,18 @@ defmodule PinchflatWeb.MediaItemControllerTest do
       media_item = media_item_with_attachments()
       conn = get(conn, ~p"/media/#{media_item.uuid}/stream")
 
-      assert {"content-type", "video/mp4; charset=utf-8"} in conn.resp_headers
+      assert {"content-type", "video/mp4"} in conn.resp_headers
+    end
+
+    test "serves m4a audio with an audio content type", %{conn: conn} do
+      media_item = media_item_with_attachments()
+      m4a_filepath = Path.rootname(media_item.media_filepath) <> ".m4a"
+      File.rename!(media_item.media_filepath, m4a_filepath)
+      {:ok, media_item} = Media.update_media_item(media_item, %{media_filepath: m4a_filepath})
+
+      conn = get(conn, ~p"/media/#{media_item.uuid}/stream")
+
+      assert {"content-type", "audio/x-m4a"} in conn.resp_headers
     end
 
     test "sets the content length", %{conn: conn} do
