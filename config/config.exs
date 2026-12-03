@@ -134,6 +134,18 @@ config :logger, :default_formatter,
   metadata: [:request_id],
   utc_log: true
 
+# The mime package has no entry for several containers yt-dlp produces, so those
+# files were streamed (and listed in podcast feeds) as application/octet-stream.
+# iOS players can't identify such a stream as audio until it's fully downloaded,
+# so streaming stuttered. Changing this list requires `mix deps.clean mime --build`.
+config :mime, :types, %{
+  "audio/x-m4a" => ["m4a"],
+  "video/x-m4v" => ["m4v"],
+  "audio/flac" => ["flac"],
+  "audio/x-matroska" => ["mka"],
+  "video/x-matroska" => ["mkv"]
+}
+
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
