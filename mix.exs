@@ -85,7 +85,7 @@ defmodule Pinchflat.MixProject do
       {:plug_cowboy, "~> 2.5"},
       {:oban, "~> 2.17"},
       {:nimble_parsec, "~> 1.4"},
-      {:timex, "~> 3.7"},
+      {:timex, "~> 4.0"},
       {:hackney, "~> 4.0"},
       {:prom_ex, "~> 1.11"},
       {:earmark_parser, "~> 1.4"},
